@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mendez Family Plumbing & Electrical | Austin's #1 Plumbing Service</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Premium CSS Reset */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --navy: #0A2463; --teal: #1E90FF; --gold: #FFD700;
+            --dark: #121212; --gray: #5A6A7C; --light: #F8FAFC;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+        body { font-family: 'Open Sans', sans-serif; line-height: 1.7; color: var(--dark); background: #fefefe; }
+        h1,h2,h3,h4 { font-family: 'Montserrat', sans-serif; font-weight: 700; }
+        .container { max-width: 1300px; margin: 0 auto; padding: 0 25px; }
+        .section-padding { padding: 100px 0; }
+        
+        /* Premium Header */
+        header { background: rgba(255,255,255,0.98); position: fixed; width: 100%; top: 0; z-index: 1000; 
+                backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+        .logo { display: flex; align-items: center; gap: 15px; text-decoration: none; }
+        .logo-icon { width: 50px; height: 50px; background: linear-gradient(135deg, var(--navy), var(--teal)); 
+                    border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+        .logo-icon i { color: white; font-size: 24px; }
+        .logo-text { display: flex; flex-direction: column; }
+        .logo-text .main { font-size: 1.4rem; font-weight: 800; color: var(--navy); letter-spacing: -0.5px; }
+        .logo-text .sub { font-size: 0.85rem; color: var(--teal); font-weight: 500; }
+        .nav { display: flex; gap: 35px; align-items: center; }
+        .nav a { text-decoration: none; color: var(--dark); font-weight: 600; font-size: 0.95rem; 
+                position: relative; padding: 8px 0; }
+        .nav a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; 
+                       background: var(--teal); transition: var(--transition); }
+        .nav a:hover::after { width: 100%; }
+        .nav .emergency-btn { background: linear-gradient(135deg, #FF416C, #FF4B2B); color: white; 
+                             padding: 12px 28px; border-radius: 8px; font-weight: 700; 
+                             box-shadow: 0 6px 20px rgba(255,75,43,0.25); }
+        .emergency-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(255,75,43,0.35); }
+        .menu-btn { display: none; font-size: 1.8rem; color: var(--navy); cursor: pointer; }
+        
+        /* Hero Section with Background */
+        .hero { background: linear-gradient(rgba(10,36,99,0.88), rgba(10,36,99,0.92)), 
+                url('https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+                background-size: cover; background-position: center; color: white; 
+                padding: 180px 0 120px; position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; width: 300px; height: 300px; background: var(--gold); 
+                       border-radius: 50%; top: -150px; right: -150px; opacity: 0.1; }
+        .hero::after { content: ''; position: absolute; width: 200px; height: 200px; background: var(--teal); 
+                      border-radius: 50%; bottom: -100px; left: -100px; opacity: 0.1; }
+        .hero-content { max-width: 800px; margin: 0 auto; text-align: center; position: relative; z-index: 2; }
+        .hero h1 { font-size: 3.8rem; margin-bottom: 20px; line-height: 1.1; }
+        .hero-subtitle { font-size: 1.3rem; opacity: 0.9; margin-bottom: 40px; font-weight: 300; }
+        .rating-badge { display: inline-flex; align-items: center; background: rgba(255,255,255,0.15); 
+                       padding: 12px 25px; border-radius: 50px; margin-bottom: 30px; backdrop-filter: blur(10px); }
+        .rating-badge .stars { color: var(--gold); margin-right: 10px; font-size: 1.1rem; }
+        .rating-badge .count { font-weight: 700; letter-spacing: 0.5px; }
+        .hero-stats { display: flex; justify-content: center; gap: 40px; margin: 50px 0; flex-wrap: wrap; }
+        .stat { text-align: center; }
+        .stat .number { font-size: 2.8rem; font-weight: 800; color: var(--gold); display: block; 
+                       line-height: 1; margin-bottom: 5px; }
+        .stat .label { font-size: 0.95rem; opacity: 0.8; text-transform: uppercase; letter-spacing: 1px; }
+        .hero-buttons { display: flex; gap: 20px; justify-content: center; margin-top: 40px; }
+        
+        /* Premium Buttons */
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; 
+              padding: 18px 35px; border-radius: 10px; font-weight: 700; text-decoration: none; 
+              transition: var(--transition); position: relative; overflow: hidden; font-size: 1rem; 
+              border: none; cursor: pointer; }
+        .btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; 
+                      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); 
+                      transition: 0.5s; }
+        .btn:hover::before { left: 100%; }
+        .btn-primary { background: linear-gradient(135deg, var(--teal), #1C86EE); color: white; 
+                      box-shadow: 0 8px 25px rgba(30,144,255,0.3); }
+        .btn-primary:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(30,144,255,0.4); }
+        .btn-secondary { background: rgba(255,255,255,0.15); color: white; border: 2px solid rgba(255,255,255,0.3); 
+                        backdrop-filter: blur(10px); }
+        .btn-secondary:hover { background: rgba(255,255,255,0.25); transform: translateY(-5px); }
+        .btn-outline { background: transparent; border: 2px solid var(--navy); color: var(--navy); }
+        .btn-outline:hover { background: var(--navy); color: white; transform: translateY(-3px); }
+        .btn-lg { padding: 22px 45px; font-size: 1.1rem; }
+        
+        /* Services with Icons & Images */
+        .services { background: var(--light); position: relative; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 2.8rem; color: var(--navy); margin-bottom: 15px; }
+        .section-title p { color: var(--gray); font-size: 1.1rem; max-width: 700px; margin: 0 auto; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .service-card { background: white; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); 
+                       transition: var(--transition); }
+        .service-card:hover { transform: translateY(-15px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+        .service-image { height: 200px; background-size: cover; background-position: center; position: relative; }
+        .service-image.water-heater { background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'); }
+        .service-image.plumbing { background-image: url('https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'); }
+        .service-image.electrical { background-image: url('https://images.unsplash.com/photo-1621905252507-b35492cc74b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'); }
+        .service-image.drain { background-image: url('https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'); }
+        .service-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+                          background: linear-gradient(to top, rgba(10,36,99,0.7), transparent); }
+        .service-icon { position: absolute; bottom: -25px; right: 25px; width: 60px; height: 60px; 
+                       background: white; border-radius: 12px; display: flex; align-items: center; 
+                       justify-content: center; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .service-icon i { font-size: 1.8rem; color: var(--teal); }
+        .service-content { padding: 40px 30px 30px; }
+        .service-content h3 { font-size: 1.4rem; margin-bottom: 15px; color: var(--navy); }
+        .service-content p { color: var(--gray); margin-bottom: 20px; }
+        .service-features { list-style: none; margin-top: 20px; }
+        .service-features li { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .service-features i { color: var(--teal); font-size: 0.9rem; }
+        
+        /* Team with Real Photos */
+        .team { position: relative; }
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; }
+        .team-member { text-align: center; }
+        .team-photo { width: 200px; height: 200px; border-radius: 50%; margin: 0 auto 25px; 
+                     overflow: hidden; border: 5px solid white; box-shadow: var(--shadow); 
+                     transition: var(--transition); }
+        .team-photo:hover { transform: scale(1.05); }
+        .team-photo.billy { background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80'); 
+                           background-size: cover; background-position: center; }
+        .team-photo.miguel { background-image: url('https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80'); 
+                            background-size: cover; background-position: center; }
+        .team-photo.family { background-image: url('https://images.unsplash.com/photo-1511988617509-a57c8a288659?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80'); 
+                            background-size: cover; background-position: center; }
+        .team-member h3 { font-size: 1.5rem; margin-bottom: 8px; color: var(--navy); }
+        .team-role { color: var(--teal); font-weight: 600; margin-bottom: 15px; font-size: 1rem; }
+        .team-member p { color: var(--gray); max-width: 300px; margin: 0 auto; }
+        
+        /* Premium Reviews */
+        .reviews { background: linear-gradient(135deg, #f8fafc 0%, #e6f0ff 100%); }
+        .reviews-slider { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        .review-card { background: white; border-radius: 16px; padding: 35px; box-shadow: var(--shadow); 
+                      position: relative; }
+        .review-card::before { content: "❝"; position: absolute; top: 20px; left: 25px; 
+                              font-size: 3rem; color: rgba(30,144,255,0.1); }
+        .review-header { display: flex; justify-content: space-between; align-items: flex-start; 
+                        margin-bottom: 25px; }
+        .reviewer { display: flex; align-items: center; gap: 15px; }
+        .reviewer-avatar { width: 60px; height: 60px; border-radius: 50%; overflow: hidden; }
+        .reviewer-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .reviewer-info h4 { font-size: 1.1rem; margin-bottom: 5px; color: var(--navy); }
+        .review-stars { color: var(--gold); font-size: 0.9rem; }
+        .review-tag { padding: 6px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+        .review-tag.great { background: rgba(76,175,80,0.1); color: #2E7D32; }
+        .review-tag.reasonable { background: rgba(255,193,7,0.1); color: #F57F17; }
+        .review-text { font-style: italic; margin-bottom: 20px; line-height: 1.8; color: #444; 
+                      font-size: 1.05rem; }
+        .review-meta { display: flex; justify-content: space-between; align-items: center; 
+                      padding-top: 20px; border-top: 1px solid #eee; }
+        .review-date { color: var(--gray); font-size: 0.9rem; }
+        .review-service { font-size: 0.85rem; color: var(--teal); font-weight: 600; }
+        
+        /* CTA Section */
+        .cta { background: linear-gradient(135deg, var(--navy), #0D3B8C); color: white; 
+               text-align: center; position: relative; overflow: hidden; }
+        .cta::before { content: ''; position: absolute; width: 400px; height: 400px; 
+                      background: rgba(255,215,0,0.05); border-radius: 50%; top: -200px; right: -200px; }
+        .cta::after { content: ''; position: absolute; width: 300px; height: 300px; 
+                     background: rgba(30,144,255,0.05); border-radius: 50%; bottom: -150px; left: -150px; }
+        .cta-content { position: relative; z-index: 2; max-width: 800px; margin: 0 auto; }
+        .cta h2 { font-size: 2.8rem; margin-bottom: 20px; }
+        .cta p { font-size: 1.2rem; opacity: 0.9; margin-bottom: 40px; max-width: 700px; margin-left: auto; margin-right: auto; }
+        
+        /* Premium Footer */
+        footer { background: #0A0E17; color: white; padding: 80px 0 30px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+                      gap: 50px; margin-bottom: 60px; }
+        .footer-logo { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; }
+        .footer-logo .logo-icon { width: 50px; height: 50px; }
+        .footer-logo-text { font-size: 1.3rem; font-weight: 800; color: white; }
+        .footer-description { color: #A0AEC0; margin-bottom: 25px; line-height: 1.8; }
+        .social-links { display: flex; gap: 15px; }
+        .social-links a { width: 45px; height: 45px; background: rgba(255,255,255,0.05); 
+                         border-radius: 10px; display: flex; align-items: center; 
+                         justify-content: center; color: white; text-decoration: none; 
+                         transition: var(--transition); }
+        .social-links a:hover { background: var(--teal); transform: translateY(-5px); }
+        .footer-col h3 { font-size: 1.3rem; margin-bottom: 25px; color: white; position: relative; 
+                        padding-bottom: 10px; }
+        .footer-col h3::after { content: ''; position: absolute; bottom: 0; left: 0; 
+                               width: 40px; height: 3px; background: var(--teal); }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 15px; }
+        .footer-links a { color: #A0AEC0; text-decoration: none; transition: var(--transition); 
+                         display: flex; align-items: center; gap: 10px; }
+        .footer-links a:hover { color: white; padding-left: 5px; }
+        .footer-links a i { color: var(--teal); font-size: 0.9rem; }
+        .contact-info { list-style: none; }
+        .contact-info li { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 20px; }
+        .contact-info i { color: var(--teal); margin-top: 5px; }
+        .contact-info span { color: #A0AEC0; line-height: 1.6; }
+        .copyright { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.05); 
+                    color: #718096; font-size: 0.9rem; }
+        
+        /* Floating Button */
+        .floating-contact { position: fixed; bottom: 40px; right: 40px; z-index: 999; }
+        .contact-btn { width: 70px; height: 70px; background: linear-gradient(135deg, var(--teal), #1C86EE); 
+                      color: white; border-radius: 50%; display: flex; align-items: center; 
+                      justify-content: center; font-size: 1.8rem; text-decoration: none; 
+                      box-shadow: 0 10px 30px rgba(30,144,255,0.4); transition: var(--transition); }
+        .contact-btn:hover { transform: scale(1.1) rotate(10deg); box-shadow: 0 15px 40px rgba(30,144,255,0.6); }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 3rem; }
+            .section-padding { padding: 80px 0; }
+            .hero { padding: 150px 0 80px; }
+        }
+        
+        @media (max-width: 768px) {
+            .menu-btn { display: block; }
+            .nav { position: fixed; top: 90px; left: -100%; width: 100%; background: white; 
+                  flex-direction: column; padding: 30px; gap: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); 
+                  transition: var(--transition); z-index: 999; }
+            .nav.active { left: 0; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero-subtitle { font-size: 1.1rem; }
+            .hero-stats { gap: 25px; }
+            .stat .number { font-size: 2.2rem; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .btn { width: 100%; max-width: 300px; }
+            .section-title h2 { font-size: 2.2rem; }
+            .services-grid, .reviews-slider, .team-grid, .footer-grid { grid-template-columns: 1fr; }
+            .floating-contact { bottom: 25px; right: 25px; }
+            .contact-btn { width: 60px; height: 60px; font-size: 1.5rem; }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2rem; }
+            .hero { padding: 130px 0 60px; }
+            .stat .number { font-size: 1.8rem; }
+            .section-title h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Premium Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span class="main">MENDEZ FAMILY</span>
+                        <span class="sub">PLUMBING & ELECTRICAL</span>
+                    </div>
+                </a>
+                
+                <div class="nav" id="navMenu">
+                    <a href="#home">Home</a>
+                    <a href="#services">Services</a>
+                    <a href="#team">Our Team</a>
+                    <a href="#reviews">Reviews</a>
+                    <a href="#contact">Contact</a>
+                    <a href="tel:0000000000" class="btn-primary emergency-btn">
+                        <i class="fas fa-phone-alt"></i> Emergency Call
+                    </a>
+                </div>
+                
+                <div class="menu-btn" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="rating-badge">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <span class="count">4.8 Rating (81+ Reviews)</span>
+                </div>
+                
+                <h1>Premium Plumbing & Electrical Solutions for Austin Families</h1>
+                <p class="hero-subtitle">Family-owned and operated since 2005. Trusted by hundreds of Austin homeowners for honest, reliable service.</p>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="number">81+</span>
+                        <span class="label">5-Star Reviews</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number">18+</span>
+                        <span class="label">Years Experience</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number">24/7</span>
+                        <span class="label">Emergency Service</span>
+                    </div>
+                </div>
+                
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary btn-lg">
+                        <i class="fas fa-calendar-check"></i> Schedule Service
+                    </a>
+                    <a href="#services" class="btn btn-secondary btn-lg">
+                        <i class="fas fa-wrench"></i> View Services
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services section-padding" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Premium Services</h2>
+                <p>Comprehensive plumbing and electrical solutions for residential and commercial properties in Austin</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-image water-heater">
+                        <div class="service-overlay"></div>
+                        <div class="service-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <h3>Water Heater Services</h3>
+                        <p>Expert installation, repair, and maintenance of traditional and tankless water heaters with warranty.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Same-day installation</li>
+                            <li><i class="fas fa-check"></i> Energy-efficient models</li>
+                            <li><i class="fas fa-check"></i> 5-year warranty</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-image plumbing">
+                        <div class="service-overlay"></div>
+                        <div class="service-icon">
+                            <i class="fas fa-shower"></i>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <h3>Emergency Plumbing</h3>
+                        <p>24/7 emergency response for burst pipes, leaks, and urgent plumbing issues with quick resolution.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> 2-hour response time</li>
+                            <li><i class="fas fa-check"></i> Advanced leak detection</li>
+                            <li><i class="fas fa-check"></i> Clean work guarantee</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-image electrical">
+                        <div class="service-overlay"></div>
+                        <div class="service-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <h3>Electrical Services</h3>
+                        <p>Professional electrical installation, repairs, and maintenance with certified electricians.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Panel upgrades</li>
+                            <li><i class="fas fa-check"></i> Lighting installation</li>
+                            <li><i class="fas fa-check"></i> Safety inspections</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-image drain">
+                        <div class="service-overlay"></div>
+                        <div class="service-icon">
+                            <i class="fas fa-water"></i>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <h3>Drain & Sewer Services</h3>
+                        <p>Advanced drain cleaning, sewer line repair, and comprehensive plumbing solutions.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Camera inspections</li>
+                            <li><i class="fas fa-check"></i> Hydro-jetting</li>
+                            <li><i class="fas fa-check"></i> Trenchless repair</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section class="team section-padding" id="team">
+        <div class="container">
+            <div class="section-title">
+                <h2>Meet Our Family Team</h2>
+                <p>Our skilled technicians bring decades of combined experience to every job</p>
+            </div>
+            
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="team-photo billy"></div>
+                    <h3>Billy Mendez</h3>
+                    <p class="team-role">Lead Master Plumber</p>
+                    <p>With over 15 years of experience, Billy specializes in complex plumbing installations and emergency repairs. Known for his attention to detail and customer-first approach.</p>
+                </div>
+                
+                <div class="team-member">
+                    <div class="team-photo miguel"></div>
+                    <h3>Miguel Rodriguez</h3>
+                    <p class="team-role">Master Electrician & Plumber</p>
+                    <p>Bilingual expert with certifications in both plumbing and electrical work. Miguel brings technical expertise and problem-solving skills to every project.</p>
+                </div>
+                
+                <div class="team-member">
+                    <div class="team-photo family"></div>
+                    <h3>The Mendez Family</h3>
+                    <p class="team-role">Family-Owned Since 2005</p>
+                    <p>Our family team works together to provide comprehensive solutions with old-fashioned values and modern expertise.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="reviews section-padding" id="reviews">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Clients Say</h2>
+                <p>Trusted by hundreds of Austin homeowners with 4.8-star average rating</p>
+            </div>
+            
+            <div class="reviews-slider">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <div class="reviewer-avatar">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Sophia Barron">
+                            </div>
+                            <div class="reviewer-info">
+                                <h4>Sophia Barron</h4>
+                                <div class="review-stars">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="review-tag great">Great Price</span>
+                    </div>
+                    <p class="review-text">"A small leak behind our toilet led us to call for plumbing help, and it ended up being the perfect decision. Billy and Miguel started the job right away and worked quickly and carefully. They removed everything from the bathroom, updated the pipes, and put everything back perfectly."</p>
+                    <div class="review-meta">
+                        <span class="review-date">2 weeks ago</span>
+                        <span class="review-service">Bathroom Plumbing</span>
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <div class="reviewer-avatar">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Matthew Chambers">
+                            </div>
+                            <div class="reviewer-info">
+                                <h4>Matthew Chambers</h4>
+                                <div class="review-stars">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="review-tag reasonable">Reasonable Price</span>
+                    </div>
+                    <p class="review-text">"I recently had a new water heater installed in my home and I'm very happy with the results. From the first call to the final check, the whole process went smoothly and was better than I expected. Billy arrived on time, was professional, and made sure everything was working perfectly."</p>
+                    <div class="review-meta">
+                        <span class="review-date">2 weeks ago</span>
+                        <span class="review-service">Water Heater Installation</span>
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <div class="reviewer-avatar">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Harry C">
+                            </div>
+                            <div class="reviewer-info">
+                                <h4>Harry C</h4>
+                                <div class="review-stars">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="review-tag reasonable">Reasonable Price</span>
+                    </div>
+                    <p class="review-text">"I had a pipe burst in my house that started flooding my floor with water. Even though it was after hours, Billy from the plumbing team came out to check the issue. He explained what was wrong and quickly put a temporary fix on the pipe to stop the water until he could come back the next day for the permanent repair."</p>
+                    <div class="review-meta">
+                        <span class="review-date">2 weeks ago</span>
+                        <span class="review-service">Emergency Pipe Repair</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta section-padding" id="contact">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready for Premium Service?</h2>
+                <p>Schedule your appointment today and experience the Mendez Family difference. Fast, reliable, and honest service guaranteed.</p>
+                
+                <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 40px;">
+                    <a href="#contact-form" class="btn btn-primary btn-lg">
+                        <i class="fas fa-calendar-alt"></i> Book Appointment
+                    </a>
+                    <a href="tel:0000000000" class="btn btn-secondary btn-lg">
+                        <i class="fas fa-phone-alt"></i> Emergency Service
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div class="footer-logo-text">MENDEZ FAMILY</div>
+                    </div>
+                    <p class="footer-description">
+                        Family-owned and operated plumbing & electrical service in Austin since 2005. 
+                        Providing honest, reliable solutions with 4.8-star rated customer satisfaction.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-google"></i></a>
+                        <a href="#"><i class="fab fa-yelp"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-right"></i> Services</a></li>
+                        <li><a href="#team"><i class="fas fa-chevron-right"></i> Our Team</a></li>
+                        <li><a href="#reviews"><i class="fas fa-chevron-right"></i> Reviews</a></li>
+                        <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Our Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-check"></i> Water Heater Services</a></li>
+                        <li><a href="#"><i class="fas fa-check"></i> Emergency Plumbing</a></li>
+                        <li><a href="#"><i class="fas fa-check"></i> Electrical Services</a></li>
+                        <li><a href="#"><i class="fas fa-check"></i> Drain & Sewer</a></li>
+                        <li><a href="#"><i class="fas fa-check"></i> Home Repiping</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>2508 Guadalupe St Suite 175<br>Austin, TX 78705, United States</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>Emergency Service Line</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>service@mendezfamily.com</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span>24/7 Emergency Services<br>Mon-Sat: 7AM-9PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Mendez Family Plumbing & Electrical. All Rights Reserved. | TACLB00000000 | Licensed & Insured</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Contact Button -->
+    <div class="floating-contact">
+        <a href="#contact" class="contact-btn">
+            <i class="fas fa-headset"></i>
+        </a>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+        
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    // Close mobile menu
+                    document.getElementById('navMenu').classList.remove('active');
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Header Scroll Effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if(window.scrollY > 100) {
+                header.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
+                header.style.background = 'rgba(255,255,255,0.98)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.05)';
+                header.style.background = 'rgba(255,255,255,0.98)';
+            }
+        });
+        
+        // Review Card Animation
+        const reviewCards = document.querySelectorAll('.review-card');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        reviewCards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s, transform 0.6s';
+            observer.observe(card);
+        });
+        
+        // Service Card Hover Effect Enhancement
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-15px) scale(1.02)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
